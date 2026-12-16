@@ -24,3 +24,46 @@ function extractShipDate(string $comment): ?string
 
     return sprintf('%04d-%02d-%02d 00:00:00', $year, $month, $day);
 }
+
+
+/**
+ * Fills shipdate_expected for every order whose comment contains a valid
+ * expected ship date. All updates run in a single transaction.
+ *
+ * Returns counts of rows: 'updated', 'noDate', and 'unreadable'.
+ */
+function populateShipDates(PDO $pdo): array
+{
+    $rows   = $pdo->query('SELECT orderid, comments FROM sweetwater_test')->fetchAll();
+    $update = $pdo->prepare('UPDATE sweetwater_test SET shipdate_expected = ? WHERE orderid = ?');
+
+    $counts = ['updated' => 0, 'noDate' => 0, 'unreadable' => 0];
+
+    $pdo->beginTransaction();
+
+    try {
+        foreach ($rows as $row) {
+            if (!str_contains($row['comments'], 'Expected Ship Date:')) {
+                $counts['noDate']++;
+                continue;
+            }
+
+            $shipDate = extractShipDate($row['comments']);
+
+            if ($shipDate === null) {
+                $counts['unreadable']++;
+                continue;
+            }
+
+            $update->execute([$shipDate, $row['orderid']]);
+            $counts['updated']++;
+        }
+
+        $pdo->commit();
+    } catch (Throwable $e) {
+        $pdo->rollBack();
+        throw $e;
+    }
+
+    return $counts;
+}
