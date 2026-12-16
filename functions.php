@@ -8,7 +8,7 @@
  */
 function extractShipDate(string $comment): ?string
 {
-    $pattern = '#Expected Ship Date:\s*(\d{1,2})/(\d{1,2})/(\d{2})\b#';
+    $pattern = '#Expected Ship Date:\s(\d{1,2})/(\d{1,2})/(\d{2})\b#';
 
     if (!preg_match($pattern, $comment, $matches)) {
         return null;
