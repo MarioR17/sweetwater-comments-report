@@ -1,8 +1,15 @@
 <?php
 
 require __DIR__ . '/db.php';
+require __DIR__ . '/functions.php';
 
 $pdo = getDBConnection();
+$summary = null;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $summary = populateShipDates($pdo);
+}
+
 $rows = $pdo->query('SELECT orderid, comments, shipdate_expected FROM sweetwater_test ORDER BY orderid')
             ->fetchAll();
 
@@ -15,6 +22,18 @@ $rows = $pdo->query('SELECT orderid, comments, shipdate_expected FROM sweetwater
 </head>
 <body>
     <h1>Task 2: Populating Expected Ship Dates</h1>
+
+    <form method="post">
+        <button type="submit">Populate ship dates</button>
+    </form>
+
+    <?php if ($summary !== null): ?>
+        <p>
+            Updated: <?= $summary['updated'] ?><br>
+            No ship date in comment: <?= $summary['noDate'] ?><br>
+            Ship date found but unreadable: <?= $summary['unreadable'] ?>
+        </p>
+    <?php endif; ?>
 
     <table border="1" cellpadding="4">
         <thead>
