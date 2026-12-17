@@ -5,11 +5,16 @@ require __DIR__ . '/db.php';
 $pdo = getDBConnection();
 $rows = $pdo->query('SELECT orderid, comments FROM sweetwater_test ORDER BY orderid')
             ->fetchAll();
+
+$candyWords = ['candy', 'smarties', 'bit o honey', 'tootsie', 'taffy'];
 $candyComments = [];
 
 foreach ($rows as $row) {
-    if (stripos($row['comments'], 'candy') !== false) {
-        $candyComments[] = $row;
+    foreach ($candyWords as $word) {
+        if (stripos($row['comments'], $word) !== false) {
+            $candyComments[] = $row;
+            break;
+        }
     }
 }
 
