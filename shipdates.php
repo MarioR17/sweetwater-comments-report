@@ -21,6 +21,8 @@ $rows = $pdo->query('SELECT orderid, comments, shipdate_expected FROM sweetwater
     <title>Task 2: Populating Expected Ship Dates</title>
 </head>
 <body>
+    <p><a href="index.php">&larr; Home</a></p>
+
     <h1>Task 2: Populating Expected Ship Dates</h1>
 
     <form method="post">

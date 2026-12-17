@@ -79,6 +79,8 @@ $sections = [
     </style>
 </head>
 <body>
+    <p><a href="index.php">&larr; Home</a></p>
+
     <h1>Task 1: Comments Report</h1>
 
     <nav>
