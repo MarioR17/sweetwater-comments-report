@@ -16,7 +16,12 @@ $callWords = [
 ];
 $callComments = [];
 
-$referralWords = ['referred', 'referral'];
+$referralWords = [
+    'referred', 'referral', 'told me about', 'recommendation', 'swears by',
+    'heard about', 'heard of', 'sold me on', 'fan of your site', 'google',
+    'googled', 'googling', 'reddit', 'on youtube', 'you tube', 'internet',
+    'discord', 'magazine', 'searching',
+];
 $referralComments = [];
 
 $signatureWords = ['signature', 'sign'];
