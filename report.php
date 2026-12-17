@@ -12,6 +12,9 @@ $candyComments = [];
 $signatureWords = ['signature', 'sign'];
 $signatureComments = [];
 
+$callWords = ['call'];
+$callComments = [];
+
 foreach ($rows as $row) {
     foreach ($candyWords as $word) {
         if (stripos($row['comments'], $word) !== false) {
@@ -24,6 +27,13 @@ foreach ($rows as $row) {
         // Whole-word match, so "sign" doesn't match "designed"
         if (preg_match('/\b' . preg_quote($word, '/') . '\b/i', $row['comments'])) {
             $signatureComments[] = $row;
+            break;
+        }
+    }
+
+    foreach ($callWords as $word) {
+        if (preg_match('/\b' . preg_quote($word, '/') . '\b/i', $row['comments'])) {
+            $callComments[] = $row;
             break;
         }
     }
@@ -52,6 +62,25 @@ foreach ($rows as $row) {
         </thead>
         <tbody>
             <?php foreach ($candyComments as $row): ?>
+                <tr>
+                    <td><?= htmlspecialchars($row['orderid']) ?></td>
+                    <td><?= nl2br(htmlspecialchars($row['comments'])) ?></td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+
+    <h2>Call me / don't call me (<?= count($callComments) ?>)</h2>
+
+    <table border="1" cellpadding="4">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Comment</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($callComments as $row): ?>
                 <tr>
                     <td><?= htmlspecialchars($row['orderid']) ?></td>
                     <td><?= nl2br(htmlspecialchars($row['comments'])) ?></td>
