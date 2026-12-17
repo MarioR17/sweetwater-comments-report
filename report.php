@@ -9,7 +9,7 @@ $rows = $pdo->query('SELECT orderid, comments FROM sweetwater_test ORDER BY orde
 $candyWords = ['candy', 'smarties', 'bit o honey', 'tootsie', 'taffy'];
 $candyComments = [];
 
-$signatureWords = ['signature'];
+$signatureWords = ['signature', 'sign'];
 $signatureComments = [];
 
 foreach ($rows as $row) {
@@ -21,7 +21,8 @@ foreach ($rows as $row) {
     }
 
     foreach ($signatureWords as $word) {
-        if (stripos($row['comments'], $word) !== false) {
+        // Whole-word match, so "sign" doesn't match "designed"
+        if (preg_match('/\b' . preg_quote($word, '/') . '\b/i', $row['comments'])) {
             $signatureComments[] = $row;
             break;
         }

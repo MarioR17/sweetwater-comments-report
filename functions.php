@@ -8,6 +8,7 @@
  */
 function extractShipDate(string $comment): ?string
 {
+    // Find "Expected Ship Date:" and capture the M/D/YY or MM/DD/YY date right after it
     $pattern = '#Expected Ship Date:\s*(\d{1,2})/(\d{1,2})/(\d{2})\b#';
 
     if (!preg_match($pattern, $comment, $matches)) {
