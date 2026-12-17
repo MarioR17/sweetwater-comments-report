@@ -5,6 +5,13 @@ require __DIR__ . '/db.php';
 $pdo = getDBConnection();
 $rows = $pdo->query('SELECT orderid, comments FROM sweetwater_test ORDER BY orderid')
             ->fetchAll();
+$candyComments = [];
+
+foreach ($rows as $row) {
+    if (stripos($row['comments'], 'candy') !== false) {
+        $candyComments[] = $row;
+    }
+}
 
 ?>
 <!DOCTYPE html>
@@ -17,6 +24,27 @@ $rows = $pdo->query('SELECT orderid, comments FROM sweetwater_test ORDER BY orde
     <h1>Task 1: Comments Report</h1>
 
     <p>Total comments: <?= count($rows) ?></p>
+
+    <h2>Candy (<?= count($candyComments) ?>)</h2>
+
+    <table border="1" cellpadding="4">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Comment</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($candyComments as $row): ?>
+                <tr>
+                    <td><?= htmlspecialchars($row['orderid']) ?></td>
+                    <td><?= nl2br(htmlspecialchars($row['comments'])) ?></td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+
+    <h2>All comments</h2>
 
     <table border="1" cellpadding="4">
         <thead>
