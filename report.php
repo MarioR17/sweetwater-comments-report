@@ -16,6 +16,9 @@ $callWords = [
 ];
 $callComments = [];
 
+$referralWords = ['referred', 'referral'];
+$referralComments = [];
+
 $signatureWords = ['signature', 'sign'];
 $signatureComments = [];
 
@@ -30,6 +33,13 @@ foreach ($rows as $row) {
     foreach ($callWords as $word) {
         if (preg_match('/\b' . preg_quote($word, '/') . '\b/i', $row['comments'])) {
             $callComments[] = $row;
+            break;
+        }
+    }
+
+    foreach ($referralWords as $word) {
+        if (preg_match('/\b' . preg_quote($word, '/') . '\b/i', $row['comments'])) {
+            $referralComments[] = $row;
             break;
         }
     }
@@ -85,6 +95,25 @@ foreach ($rows as $row) {
         </thead>
         <tbody>
             <?php foreach ($callComments as $row): ?>
+                <tr>
+                    <td><?= htmlspecialchars($row['orderid']) ?></td>
+                    <td><?= nl2br(htmlspecialchars($row['comments'])) ?></td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+
+    <h2>Who referred me (<?= count($referralComments) ?>)</h2>
+
+    <table border="1" cellpadding="4">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Comment</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($referralComments as $row): ?>
                 <tr>
                     <td><?= htmlspecialchars($row['orderid']) ?></td>
                     <td><?= nl2br(htmlspecialchars($row['comments'])) ?></td>
