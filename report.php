@@ -9,11 +9,15 @@ $rows = $pdo->query('SELECT orderid, comments FROM sweetwater_test ORDER BY orde
 $candyWords = ['candy', 'smarties', 'bit o honey', 'tootsie', 'taffy'];
 $candyComments = [];
 
+$callWords = [
+    'call me', 'please call', 'plz call', 'call if', 'feel free to call',
+    'do not call', "don't call", 'no calls', 'no phone call', 'no phone calls', 'any calls',
+    'contact me', 'llámame', 'comunicarse',
+];
+$callComments = [];
+
 $signatureWords = ['signature', 'sign'];
 $signatureComments = [];
-
-$callWords = ['call'];
-$callComments = [];
 
 foreach ($rows as $row) {
     foreach ($candyWords as $word) {
@@ -23,17 +27,17 @@ foreach ($rows as $row) {
         }
     }
 
-    foreach ($signatureWords as $word) {
-        // Whole-word match, so "sign" doesn't match "designed"
+    foreach ($callWords as $word) {
         if (preg_match('/\b' . preg_quote($word, '/') . '\b/i', $row['comments'])) {
-            $signatureComments[] = $row;
+            $callComments[] = $row;
             break;
         }
     }
 
-    foreach ($callWords as $word) {
+    foreach ($signatureWords as $word) {
+        // Whole-word match, so "sign" doesn't match "designed"
         if (preg_match('/\b' . preg_quote($word, '/') . '\b/i', $row['comments'])) {
-            $callComments[] = $row;
+            $signatureComments[] = $row;
             break;
         }
     }
