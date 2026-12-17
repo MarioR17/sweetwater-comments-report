@@ -1,12 +1,13 @@
 <?php
 
 require __DIR__ . '/db.php';
+require __DIR__ . '/functions.php';
 
 $pdo = getDBConnection();
 $rows = $pdo->query('SELECT orderid, comments FROM sweetwater_test ORDER BY orderid')
             ->fetchAll();
 
-$candyWords = ['candy', 'smarties', 'bit o honey', 'tootsie', 'taffy'];
+$candyWords = ['candy', 'smarties', 'bit o honey', 'tootsie', 'taffy', 'taffys'];
 $candyComments = [];
 
 $callWords = [
@@ -32,37 +33,24 @@ $miscComments = [];
 foreach ($rows as $row) {
     $matched = false;
 
-    foreach ($candyWords as $word) {
-        if (stripos($row['comments'], $word) !== false) {
-            $candyComments[] = $row;
-            $matched = true;
-            break;
-        }
+    if (containsAnyWord($row['comments'], $candyWords)) {
+        $candyComments[] = $row;
+        $matched = true;
     }
 
-    foreach ($callWords as $word) {
-        if (preg_match('/\b' . preg_quote($word, '/') . '\b/i', $row['comments'])) {
-            $callComments[] = $row;
-            $matched = true;
-            break;
-        }
+    if (containsAnyWord($row['comments'], $callWords)) {
+        $callComments[] = $row;
+        $matched = true;
     }
 
-    foreach ($referralWords as $word) {
-        if (preg_match('/\b' . preg_quote($word, '/') . '\b/i', $row['comments'])) {
-            $referralComments[] = $row;
-            $matched = true;
-            break;
-        }
+    if (containsAnyWord($row['comments'], $referralWords)) {
+        $referralComments[] = $row;
+        $matched = true;
     }
 
-    foreach ($signatureWords as $word) {
-        // Whole-word match, so "sign" doesn't match "designed"
-        if (preg_match('/\b' . preg_quote($word, '/') . '\b/i', $row['comments'])) {
-            $signatureComments[] = $row;
-            $matched = true;
-            break;
-        }
+    if (containsAnyWord($row['comments'], $signatureWords)) {
+        $signatureComments[] = $row;
+        $matched = true;
     }
 
     if (!$matched) {

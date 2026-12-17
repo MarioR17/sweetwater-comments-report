@@ -26,7 +26,6 @@ function extractShipDate(string $comment): ?string
     return sprintf('%04d-%02d-%02d 00:00:00', $year, $month, $day);
 }
 
-
 /**
  * Fills shipdate_expected for every order whose comment contains a valid
  * expected ship date. All updates run in a single transaction.
@@ -67,4 +66,20 @@ function populateShipDates(PDO $pdo): array
     }
 
     return $counts;
+}
+
+/**
+ * Returns true if the text contains any of the words or phrases, as whole words.
+ * Not case-sensitive.
+ */
+function containsAnyWord(string $text, array $words): bool
+{
+    foreach ($words as $word) {
+        // Whole-word match, so "sign" doesn't match "designed"
+        if (preg_match('/\b' . preg_quote($word, '/') . '\b/i', $text)) {
+            return true;
+        }
+    }
+
+    return false;
 }
