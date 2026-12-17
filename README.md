@@ -25,7 +25,7 @@ You need PHP 8+ and MySQL 8+.
 
    `config.php` is in `.gitignore` so credentials don't get committed.
 
-3. Start the server and open http://localhost:8000/shipdates.php
+3. Start the server and open http://localhost:8000
 
    ```bash
    php -S localhost:8000
@@ -33,12 +33,56 @@ You need PHP 8+ and MySQL 8+.
 
 ## Files
 
-- `index.php`: home page (just a placeholder for now)
+- `index.php`: home page with links to both tasks
 - `config.example.php`: config template, copy it to `config.php`
 - `db.php`: database connection
 - `functions.php`: the actual logic
+- `report.php`: Task 1 page
 - `shipdates.php`: Task 2 page
 - `tests/extract_ship_date_test.php`: tests for the ship date parsing
+
+## Task 1: Comments report
+
+The report shows every comment grouped into candy, call me / don't call me,
+who referred me, signature, and miscellaneous. The bar at the top links to each
+section and stays visible while scrolling.
+
+### How it works
+
+Each category has a list of words and phrases. A comment goes in a category
+if it contains any of them as whole words, ignoring case. Comments that don't
+match any category go in Miscellaneous.
+
+### Decisions
+
+- **A comment can be in more than one section.** Each category is checked
+  on its own, as was decided by Sweetwater. So the section counts add up to more
+  than the total.
+- **Whole-word matching**, so "sign" doesn't match "designed" and "refer"
+  doesn't match "prefer".
+- **Phrases instead of single words for calls.** The word "call" alone
+  matched things like "thank you for the phone call" and "I will try to call
+  tomorrow", which aren't requests. Phrases like "call me" and "do not call"
+  only match actual requests per my view of the data.
+- **"Call me / don't call me" covers any contact preference**, not just
+  phone calls. So "contact me", "Email is the best way to contact me" and
+  "don't try to contact me and sell me stuff" are included, since they say
+  whether or how the customer wants to be contacted.
+- **Referrals include people, online sources and products.** That covers
+  "told me about", "heard about", Google, YouTube, Reddit, internet searches,
+  magazines, and two comments where a sales rep referred them to a product.
+  The online sources were confirmed by Sweetwater, and the sales rep ones I
+  thought broadly fit as well.
+- **Two Spanish comments are included in the call section.** I speak Spanish,
+  and both ask to be contacted via phone ("Llámame" and "comunicarse a mi móvil").
+- **"sweet" isn't a candy word**, because it would match every "Sweetwater".
+
+### Limitations
+
+The word lists were built by reading through this data, so a few phrases
+only exist to catch one specific comment. New comments worded differently
+could end up in Miscellaneous. Keyword matching can't really understand
+meaning, so there will always be some edge cases.
 
 ## Task 2: Expected ship dates
 
@@ -74,6 +118,10 @@ how many rows were updated, had no date, or had a date that couldn't be read.
 - Two-digit years are 20YY.
 - A four-digit year doesn't match the format and is treated as no date.
 - The time is saved as 00:00:00 since the comments only have dates.
+- Rows without a ship date keep `0000-00-00 00:00:00`. I didn't change the
+  table, but in a real project I'd make the column nullable and use NULL for
+  "no date", since newer MySQL versions reject zero dates in strict mode, and
+  NULL is the standard way to store no value.
 
 ### Testing
 
@@ -91,10 +139,10 @@ command again.
 
 ## Other decisions
 
-- **Plain PHP, no framework.** The project is small and the assignment asks 
-  to see my own code, so a framework like Laravel felt a bit more than the 
+- **Plain PHP, no framework.** The project is small and the assignment asks
+  to see my own code, so a framework like Laravel felt like more than the
   task needed.
 - **No JavaScript and almost no styling.** Everything happens in PHP before
-  the page is sent.
+  the page is sent. The only CSS is a few lines for the report's nav bar.
 - **Comments are shown exactly as stored**, escaped with `htmlspecialchars()`
   so they can't inject HTML.
