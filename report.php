@@ -9,10 +9,20 @@ $rows = $pdo->query('SELECT orderid, comments FROM sweetwater_test ORDER BY orde
 $candyWords = ['candy', 'smarties', 'bit o honey', 'tootsie', 'taffy'];
 $candyComments = [];
 
+$signatureWords = ['signature'];
+$signatureComments = [];
+
 foreach ($rows as $row) {
     foreach ($candyWords as $word) {
         if (stripos($row['comments'], $word) !== false) {
             $candyComments[] = $row;
+            break;
+        }
+    }
+
+    foreach ($signatureWords as $word) {
+        if (stripos($row['comments'], $word) !== false) {
+            $signatureComments[] = $row;
             break;
         }
     }
@@ -41,6 +51,25 @@ foreach ($rows as $row) {
         </thead>
         <tbody>
             <?php foreach ($candyComments as $row): ?>
+                <tr>
+                    <td><?= htmlspecialchars($row['orderid']) ?></td>
+                    <td><?= nl2br(htmlspecialchars($row['comments'])) ?></td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+
+    <h2>Signature (<?= count($signatureComments) ?>)</h2>
+
+    <table border="1" cellpadding="4">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Comment</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($signatureComments as $row): ?>
                 <tr>
                     <td><?= htmlspecialchars($row['orderid']) ?></td>
                     <td><?= nl2br(htmlspecialchars($row['comments'])) ?></td>
