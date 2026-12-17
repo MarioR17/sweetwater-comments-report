@@ -27,10 +27,15 @@ $referralComments = [];
 $signatureWords = ['signature', 'sign'];
 $signatureComments = [];
 
+$miscComments = [];
+
 foreach ($rows as $row) {
+    $matched = false;
+
     foreach ($candyWords as $word) {
         if (stripos($row['comments'], $word) !== false) {
             $candyComments[] = $row;
+            $matched = true;
             break;
         }
     }
@@ -38,6 +43,7 @@ foreach ($rows as $row) {
     foreach ($callWords as $word) {
         if (preg_match('/\b' . preg_quote($word, '/') . '\b/i', $row['comments'])) {
             $callComments[] = $row;
+            $matched = true;
             break;
         }
     }
@@ -45,6 +51,7 @@ foreach ($rows as $row) {
     foreach ($referralWords as $word) {
         if (preg_match('/\b' . preg_quote($word, '/') . '\b/i', $row['comments'])) {
             $referralComments[] = $row;
+            $matched = true;
             break;
         }
     }
@@ -53,8 +60,13 @@ foreach ($rows as $row) {
         // Whole-word match, so "sign" doesn't match "designed"
         if (preg_match('/\b' . preg_quote($word, '/') . '\b/i', $row['comments'])) {
             $signatureComments[] = $row;
+            $matched = true;
             break;
         }
+    }
+
+    if (!$matched) {
+        $miscComments[] = $row;
     }
 }
 
@@ -146,7 +158,7 @@ foreach ($rows as $row) {
         </tbody>
     </table>
 
-    <h2>All comments</h2>
+    <h2>Miscellaneous (<?= count($miscComments) ?>)</h2>
 
     <table border="1" cellpadding="4">
         <thead>
@@ -156,7 +168,7 @@ foreach ($rows as $row) {
             </tr>
         </thead>
         <tbody>
-            <?php foreach ($rows as $row): ?>
+            <?php foreach ($miscComments as $row): ?>
                 <tr>
                     <td><?= htmlspecialchars($row['orderid']) ?></td>
                     <td><?= nl2br(htmlspecialchars($row['comments'])) ?></td>
