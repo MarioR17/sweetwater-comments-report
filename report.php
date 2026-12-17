@@ -58,6 +58,14 @@ foreach ($rows as $row) {
     }
 }
 
+$sections = [
+    'Candy'                     => $candyComments,
+    "Call me / don't call me"   => $callComments,
+    'Who referred me'           => $referralComments,
+    'Signature'                 => $signatureComments,
+    'Miscellaneous'             => $miscComments,
+];
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -70,99 +78,25 @@ foreach ($rows as $row) {
 
     <p>Total comments: <?= count($rows) ?></p>
 
-    <h2>Candy (<?= count($candyComments) ?>)</h2>
+    <?php foreach ($sections as $title => $comments): ?>
+        <h2><?= htmlspecialchars($title) ?> (<?= count($comments) ?>)</h2>
 
-    <table border="1" cellpadding="4">
-        <thead>
-            <tr>
-                <th>Order ID</th>
-                <th>Comment</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($candyComments as $row): ?>
+        <table border="1" cellpadding="4">
+            <thead>
                 <tr>
-                    <td><?= htmlspecialchars($row['orderid']) ?></td>
-                    <td><?= nl2br(htmlspecialchars($row['comments'])) ?></td>
+                    <th>Order ID</th>
+                    <th>Comment</th>
                 </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table>
-
-    <h2>Call me / don't call me (<?= count($callComments) ?>)</h2>
-
-    <table border="1" cellpadding="4">
-        <thead>
-            <tr>
-                <th>Order ID</th>
-                <th>Comment</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($callComments as $row): ?>
-                <tr>
-                    <td><?= htmlspecialchars($row['orderid']) ?></td>
-                    <td><?= nl2br(htmlspecialchars($row['comments'])) ?></td>
-                </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table>
-
-    <h2>Who referred me (<?= count($referralComments) ?>)</h2>
-
-    <table border="1" cellpadding="4">
-        <thead>
-            <tr>
-                <th>Order ID</th>
-                <th>Comment</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($referralComments as $row): ?>
-                <tr>
-                    <td><?= htmlspecialchars($row['orderid']) ?></td>
-                    <td><?= nl2br(htmlspecialchars($row['comments'])) ?></td>
-                </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table>
-
-    <h2>Signature (<?= count($signatureComments) ?>)</h2>
-
-    <table border="1" cellpadding="4">
-        <thead>
-            <tr>
-                <th>Order ID</th>
-                <th>Comment</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($signatureComments as $row): ?>
-                <tr>
-                    <td><?= htmlspecialchars($row['orderid']) ?></td>
-                    <td><?= nl2br(htmlspecialchars($row['comments'])) ?></td>
-                </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table>
-
-    <h2>Miscellaneous (<?= count($miscComments) ?>)</h2>
-
-    <table border="1" cellpadding="4">
-        <thead>
-            <tr>
-                <th>Order ID</th>
-                <th>Comment</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($miscComments as $row): ?>
-                <tr>
-                    <td><?= htmlspecialchars($row['orderid']) ?></td>
-                    <td><?= nl2br(htmlspecialchars($row['comments'])) ?></td>
-                </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                <?php foreach ($comments as $row): ?>
+                    <tr>
+                        <td><?= htmlspecialchars($row['orderid']) ?></td>
+                        <td><?= nl2br(htmlspecialchars($row['comments'])) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endforeach; ?>
 </body>
 </html>
